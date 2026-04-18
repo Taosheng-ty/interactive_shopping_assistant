@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Components Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0c; --surface: #111118; --surface2: #1a1a24;
+  --border: rgba(255,255,255,0.06); --text: rgba(255,255,255,0.9);
+  --text2: rgba(255,255,255,0.5); --accent: #7c6aef;
+  --green: #34d399; --amber: #fbbf24; --rose: #fb7185;
+  --radius: 12px; --spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); padding: 40px 24px; -webkit-font-smoothing: antialiased; }
+code, .mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ──────────── 1. Product Card ──────────── */
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.4s var(--spring), border-color 0.3s;
+}
+.product-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.1); }
+.product-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.product-card .card-body { padding: 14px; }
+.product-card .card-title {
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.product-card .card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.product-card .card-price { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+.product-card .card-rating { display: flex; gap: 2px; color: var(--amber); font-size: 12px; }
+.product-card .card-rating .empty { color: rgba(255,255,255,0.12); }
+.product-card .card-btn {
+  display: block; width: 100%; margin-top: 12px; padding: 9px; border: none; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; font-family: inherit;
+  cursor: pointer; transition: opacity 0.2s; letter-spacing: 0.01em;
+}
+.product-card .card-btn:hover { opacity: 0.85; }
+
+/* ──────────── 2. Product Grid ──────────── */
+.product-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 720px;
+}
+@media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ──────────── 3. Video Grid ──────────── */
+.video-grid {
+  display: grid; gap: 12px; max-width: 720px;
+  grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto;
+}
+.video-grid .video-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: relative; }
+.video-grid .video-item video, .video-grid .video-item img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.video-grid .video-item:nth-child(4) { grid-column: 1 / 2; }
+.video-grid .video-item:nth-child(5) { grid-column: 2 / 4; }
+.video-grid .video-label {
+  position: absolute; bottom: 8px; left: 8px; padding: 3px 8px; border-radius: 6px;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); font-size: 10px; font-weight: 600; color: var(--text);
+}
+
+/* ──────────── 4. Try-On Result ──────────── */
+.try-on-result {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 560px;
+}
+.try-on-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.try-on-panel img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+.try-on-label {
+  padding: 10px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text2); display: flex; align-items: center; gap: 6px;
+}
+.try-on-label .dot { width: 6px; height: 6px; border-radius: 50%; }
+.try-on-label .dot-before { background: var(--text2); }
+.try-on-label .dot-after { background: var(--green); }
+
+/* ──────────── 5. Progress Bar ──────────── */
+.progress-group { max-width: 480px; display: flex; flex-direction: column; gap: 12px; }
+.progress-row { display: flex; align-items: center; gap: 12px; }
+.progress-label { font-size: 11px; font-weight: 600; color: var(--text2); min-width: 72px; font-family: 'JetBrains Mono', monospace; }
+.progress-track { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s var(--spring); }
+.progress-fill.active { background: var(--accent); }
+.progress-fill.done { background: var(--green); }
+.progress-fill.error { background: var(--rose); }
+.progress-pct { font-size: 11px; font-weight: 500; color: var(--text2); min-width: 36px; text-align: right; font-family: 'JetBrains Mono', monospace; }
+
+/* ──────────── Demo layout ──────────── */
+section { margin-bottom: 56px; }
+section > h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text2); margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- 1 + 2. Product Grid with Product Cards -->
+<section>
+  <h3>Product Grid</h3>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://placehold.co/400x400/1a1a24/7c6aef?text=Headphones" alt="Product">
+      <div class="card-body">
+        <div class="card-title">Sony WH-1000XM5 Wireless Noise Cancelling Headphones</div>
+        <div class="card-meta">
+          <span class="card-price">$278</span>
+          <span class="card-rating">&#9733;&#9733;&#9733;&#9733;<span class="empty">&#9733;</span></span>
+        </div>
+        <button class="card-btn" onclick="window.open('#','_blank')">Shop on Amazon</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://placehold.co/400x400/1a1a24/34d399?text=Watch" alt="Product">
+      <div class="card-body">
+        <div class="card-title">Apple Watch Series 9 GPS 45mm Aluminum Case</div>
+        <div class="card-meta">
+          <span class="card-price">$379</span>
+          <span class="card-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <button class="card-btn" onclick="window.open('#','_blank')">Shop on Amazon</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://placehold.co/400x400/1a1a24/fbbf24?text=Speaker" alt="Product">
+      <div class="card-body">
+        <div class="card-title">JBL Charge 5 Portable Bluetooth Speaker</div>
+        <div class="card-meta">
+          <span class="card-price">$149</span>
+          <span class="card-rating">&#9733;&#9733;&#9733;&#9733;<span class="empty">&#9733;</span></span>
+        </div>
+        <button class="card-btn" onclick="window.open('#','_blank')">Shop on Amazon</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Video Grid (5 items: 3 top, 2 bottom) -->
+<section>
+  <h3>Video Grid</h3>
+  <div class="video-grid">
+    <div class="video-item"><img src="https://placehold.co/640x360/1a1a24/7c6aef?text=Video+1" alt="Video"><span class="video-label">0:05</span></div>
+    <div class="video-item"><img src="https://placehold.co/640x360/1a1a24/34d399?text=Video+2" alt="Video"><span class="video-label">0:08</span></div>
+    <div class="video-item"><img src="https://placehold.co/640x360/1a1a24/fbbf24?text=Video+3" alt="Video"><span class="video-label">0:05</span></div>
+    <div class="video-item"><img src="https://placehold.co/640x360/1a1a24/fb7185?text=Video+4" alt="Video"><span class="video-label">0:10</span></div>
+    <div class="video-item"><img src="https://placehold.co/640x360/1a1a24/7c6aef?text=Video+5" alt="Video"><span class="video-label">0:06</span></div>
+  </div>
+</section>
+
+<!-- 4. Try-On Result -->
+<section>
+  <h3>Try-On Result</h3>
+  <div class="try-on-result">
+    <div class="try-on-panel">
+      <img src="https://placehold.co/400x533/1a1a24/ffffff?text=Original" alt="Original">
+      <div class="try-on-label"><span class="dot dot-before"></span>Original</div>
+    </div>
+    <div class="try-on-panel">
+      <img src="https://placehold.co/400x533/1a1a24/34d399?text=Try-On" alt="Try-on result">
+      <div class="try-on-label"><span class="dot dot-after"></span>Generated</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Progress Bars -->
+<section>
+  <h3>Video Generation Progress</h3>
+  <div class="progress-group">
+    <div class="progress-row"><span class="progress-label">Video 1</span><div class="progress-track"><div class="progress-fill done" style="width:100%"></div></div><span class="progress-pct">100%</span></div>
+    <div class="progress-row"><span class="progress-label">Video 2</span><div class="progress-track"><div class="progress-fill active" style="width:64%"></div></div><span class="progress-pct">64%</span></div>
+    <div class="progress-row"><span class="progress-label">Video 3</span><div class="progress-track"><div class="progress-fill active" style="width:31%"></div></div><span class="progress-pct">31%</span></div>
+    <div class="progress-row"><span class="progress-label">Video 4</span><div class="progress-track"><div class="progress-fill error" style="width:12%"></div></div><span class="progress-pct">err</span></div>
+    <div class="progress-row"><span class="progress-label">Video 5</span><div class="progress-track"><div class="progress-fill active" style="width:0%"></div></div><span class="progress-pct">0%</span></div>
+  </div>
+</section>
+
+</body>
+</html>

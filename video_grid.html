@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Grid</title>
+<style>
+*{margin:0;box-sizing:border-box}
+:root{--bg:#0a0a0c;--surface:#111118;--border:rgba(255,255,255,.06);--accent:#7c6aef}
+body{background:var(--bg);font-family:system-ui,sans-serif;color:#e0e0e0;display:flex;justify-content:center;padding:24px}
+.bubble{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;max-width:720px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.cell{position:relative;border-radius:10px;overflow:hidden;background:#000}
+.cell video{width:100%;display:block;cursor:pointer;aspect-ratio:9/16;object-fit:cover}
+.cell .thumb{position:absolute;bottom:48px;right:6px;width:36px;height:36px;border-radius:6px;object-fit:cover;border:2px solid var(--accent);background:#000}
+.cell .title{padding:6px 8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.6)}
+.cell .shop{display:block;padding:4px 8px;font-size:11px;color:var(--accent);text-decoration:none}
+.cell .shop:hover{text-decoration:underline}
+.shop-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.shop-row a{flex:1;min-width:120px;text-align:center;padding:8px 6px;background:var(--accent);color:#fff;border-radius:8px;font-size:12px;text-decoration:none;transition:opacity .2s}
+.shop-row a:hover{opacity:.85}
+</style></head><body>
+<div class="bubble"><div class="grid" id="vgrid"></div><div class="shop-row" id="shoprow"></div></div>
+<script>
+function createVideoGrid(videos){
+  const grid=document.getElementById('vgrid'),row=document.getElementById('shoprow');
+  grid.innerHTML='';row.innerHTML='';
+  videos.slice(0,5).forEach(v=>{
+    const c=document.createElement('div');c.className='cell';
+    c.innerHTML=`<video src="${v.videoUrl}" autoplay muted loop playsinline></video>
+      <img class="thumb" src="${v.productImageUrl}" alt="">
+      <div class="title">${v.productTitle}</div>
+      <a class="shop" href="${v.shopUrl}" target="_blank">Shop &rarr;</a>`;
+    c.querySelector('video').onclick=function(){this.requestFullscreen?.()??this.webkitEnterFullscreen?.()};
+    grid.appendChild(c);
+    row.innerHTML+=`<a href="${v.shopUrl}" target="_blank">Shop on Amazon</a>`;
+  });
+}
+
+// Demo
+createVideoGrid([
+  {videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',productTitle:'Organic Face Cream SPF 30',productImageUrl:'https://picsum.photos/seed/a/80',shopUrl:'#'},
+  {videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',productTitle:'Wireless Noise-Canceling Earbuds',productImageUrl:'https://picsum.photos/seed/b/80',shopUrl:'#'},
+  {videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',productTitle:'Bamboo Water Bottle 32oz',productImageUrl:'https://picsum.photos/seed/c/80',shopUrl:'#'},
+  {videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',productTitle:'Portable Phone Charger 20000mAh',productImageUrl:'https://picsum.photos/seed/d/80',shopUrl:'#'},
+  {videoUrl:'https://www.w3schools.com/html/mov_bbb.mp4',productTitle:'Ergonomic Desk Lamp LED',productImageUrl:'https://picsum.photos/seed/e/80',shopUrl:'#'}
+]);
+</script></body></html>
